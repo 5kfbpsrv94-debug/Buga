@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b0b10">
+<title>ScreenVault — مكتبتي للمشاهدة</title>
+<style>
+:root{--bg:#0b0b10;--panel:#14141d;--panel2:#1b1b27;--gold:#d7b46a;--gold2:#f1d99d;--text:#f4f1e9;--muted:#a6a2ad;--line:#2b2934;--red:#e17c78;--green:#8fc9a1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#282034 0,transparent 35%),var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;line-height:1.6}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:12px;padding:10px 14px}button:hover{border-color:var(--gold);color:var(--gold2)}button.primary{background:linear-gradient(135deg,#e4c57e,#a77b32);color:#17120a;border:0;font-weight:700}button.danger{color:#ffaaa5}
+header{position:sticky;top:0;z-index:5;background:#0b0b10eF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{max-width:1200px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-size:22px;font-weight:900;letter-spacing:.4px}.brand span{color:var(--gold)}.nav small{color:var(--muted)}
+main{max-width:1200px;margin:26px auto;padding:0 20px 60px}.hero{padding:28px;border:1px solid #4c4029;border-radius:22px;background:linear-gradient(115deg,#211b18,#17151e 65%,#211b2c);display:flex;justify-content:space-between;gap:20px;align-items:center}.eyebrow{color:var(--gold);font-size:12px;letter-spacing:1.5px;font-weight:bold}.hero h1{font-size:clamp(26px,4vw,42px);line-height:1.2;margin:8px 0}.hero p{color:#c5bfca;margin:0;max-width:650px}.hero .mark{font-size:64px;opacity:.9}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:18px 0}.stat,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:17px}.stat{padding:15px}.stat b{display:block;font-size:25px;color:var(--gold2)}.stat span{color:var(--muted);font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0}.tab.active{background:#3a3020;border-color:var(--gold);color:var(--gold2)}
+.panel{padding:18px;margin:14px 0}.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.sectionhead h2{margin:0;font-size:21px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{padding:16px;display:flex;flex-direction:column;gap:9px;min-width:0}.cardtop{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.type{font-size:11px;border:1px solid #55462a;color:var(--gold2);border-radius:99px;padding:3px 9px}.card h3{margin:0;font-size:18px}.meta{font-size:12px;color:var(--muted)}.desc{font-size:13px;color:#d0cbd4;min-height:42px}.tags{display:flex;gap:6px;flex-wrap:wrap}.tag{font-size:11px;color:#c9c3ce;background:#24232e;border-radius:99px;padding:3px 8px}.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:auto}.actions button{font-size:12px;padding:7px 10px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.toolbar input,.toolbar select,.field input,.field select,.field textarea{background:#0f0f16;color:var(--text);border:1px solid var(--line);border-radius:11px;padding:10px;min-width:0}.toolbar input{flex:1;min-width:160px}
+.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:12px;color:var(--muted)}.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.field.full{grid-column:1/-1}.field textarea{min-height:72px;resize:vertical}
+.progress{height:7px;background:#302d38;border-radius:99px;overflow:hidden}.progress i{display:block;height:100%;background:linear-gradient(90deg,#a77b32,#f1d99d);width:0}
+.empty{text-align:center;color:var(--muted);padding:35px 12px;border:1px dashed #45414e;border-radius:15px}
+.modal{position:fixed;inset:0;background:#000b;display:none;align-items:center;justify-content:center;padding:18px;z-index:20}.modal.show{display:flex}.dialog{width:min(620px,100%);max-height:90vh;overflow:auto;background:#171720;border:1px solid #51442e;border-radius:20px;padding:20px}.dialoghead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.dialog h2{margin:0}.toast{position:fixed;bottom:18px;left:18px;background:#24232d;border:1px solid var(--gold);border-radius:12px;padding:11px 16px;display:none;z-index:30}
+footer{color:var(--muted);font-size:12px;text-align:center;padding:25px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero .mark{display:none}}
+@media(max-width:560px){main{padding:0 12px 40px}.nav{padding:12px}.stats{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}.hero{padding:21px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}.sectionhead{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="nav"><div><div class="brand">SCREEN<span>VAULT</span></div><small>مكتبتك الشخصية للمشاهدة</small></div><button class="primary" onclick="openAdd()">＋ أضف عمل</button></div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">YOUR PERSONAL WATCH HUB</div><h1>كل قصصك المفضلة،<br>في مكان واحد.</h1><p>تابع الحلقات والمواسم، خزّن المسلسلات والأفلام لوقت لاحق، واكتشف أعمالاً جديدة قريبة من ذوقك في الأبطال الخارقين والقوى الغامضة والعوالم الخارقة.</p></div><div class="mark">✦</div></section>
+<section class="stats">
+<div class="stat"><b id="countWatching">0</b><span>أتابعها الآن</span></div><div class="stat"><b id="countWatched">0</b><span>أكملتها</span></div><div class="stat"><b id="countPlan">0</b><span>في قائمتي لاحقاً</span></div><div class="stat"><b id="countAll">0</b><span>إجمالي مكتبتي</span></div>
+</section>
+<div class="tabs">
+<button class="tab active" data-tab="discover">اكتشف مسلسلات</button><button class="tab" data-tab="watching">أتابعها</button><button class="tab" data-tab="watched">شاهدتها</button><button class="tab" data-tab="plan">قائمتي لاحقاً</button><button class="tab" data-tab="all">كل مكتبتي</button>
+</div>
+<section id="discover" class="view">
+<div class="sectionhead"><div><h2>اقتراحات على ذوقك</h2><div class="muted">خيال خارق، كاريزما، أسرار، شياطين وقوى غير عادية.</div></div></div>
+<div class="grid" id="recommendations"></div>
+</section>
+<section id="library" class="view" hidden>
+<div class="sectionhead"><div><h2 id="libraryTitle">مكتبتي</h2><div class="muted">حدّث تقدمك في أي وقت؛ بياناتك تحفظ تلقائياً على هذا المتصفح.</div></div><button class="primary" onclick="openAdd()">＋ إضافة مسلسل أو فيلم</button></div>
+<div class="toolbar"><input id="search" placeholder="ابحث بالاسم..." oninput="renderLibrary()"><select id="filterType" onchange="renderLibrary()"><option value="all">كل الأنواع</option><option value="series">مسلسلات</option><option value="movie">أفلام</option></select><select id="sort" onchange="renderLibrary()"><option value="recent">الأحدث إضافة</option><option value="az">الاسم أ–ي</option><option value="progress">الأكثر تقدماً</option></select><button onclick="exportBackup()">تصدير نسخة</button><button onclick="document.getElementById('importFile').click()">استيراد نسخة</button><input id="importFile" type="file" accept="application/json" hidden onchange="importBackup(event)"></div>
+<div class="grid" id="libraryGrid"></div>
+</section>
+<section class="panel"><div class="sectionhead"><div><h2>إضافة عمل جديد</h2><div class="muted">أي مسلسل أو فيلم تضيفه يظهر في مكتبتك وتقدر تنقله بين القوائم.</div></div></div>
+<button class="primary" onclick="openAdd()">＋ أضف مسلسل أو فيلم إلى قائمتي</button></section>
+</main>
+<footer>ScreenVault · تحفظ المكتبة محلياً على جهازك ومتصفحك. استخدم تصدير نسخة احتياطية للاحتفاظ بها.</footer>
+<div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">إضافة عمل</h2><button onclick="closeModal()">✕</button></div>
+<form id="itemForm"><input type="hidden" id="editId"><div class="formgrid">
+<div class="field"><label>اسم العمل *</label><input id="name" required placeholder="مثلاً: مسلسل جديد"></div>
+<div class="field"><label>النوع</label><select id="kind"><option value="series">مسلسل</option><option value="movie">فيلم</option></select></div>
+<div class="field"><label>الحالة</label><select id="status"><option value="plan">ناوي نشوفه</option><option value="watching">نتفرج عليه حالياً</option><option value="watched">كملته</option></select></div>
+<div class="field"><label>التقييم الشخصي (من 10)</label><input id="rating" type="number" min="0" max="10" step=".5" placeholder="اختياري"></div>
+<div class="field"><label>الموسم الحالي</label><input id="season" type="number" min="0" placeholder="0"></div>
+<div class="field"><label>الحلقة الحالية</label><input id="episode" type="number" min="0" placeholder="0"></div>
+<div class="field"><label>إجمالي المواسم (اختياري)</label><input id="totalSeasons" type="number" min="0" placeholder="غير معروف"></div>
+<div class="field"><label>إجمالي الحلقات بالموسم (اختياري)</label><input id="totalEpisodes" type="number" min="0" placeholder="غير معروف"></div>
+<div class="field full"><label>ملاحظاتك</label><textarea id="notes" placeholder="مثلاً: وقفت عند الحلقة 5، نكمل بعدين..."></textarea></div>
+</div><div class="actions" style="margin-top:16px"><button class="primary" type="submit">حفظ في مكتبتي</button><button type="button" onclick="closeModal()">إلغاء</button></div></form></div></div>
+<div class="toast" id="toast"></div>
+<script>
+const seed=[
+["The Sandman","series","عالم الأحلام والآلهة والكائنات القديمة؛ فانتازيا مظلمة وغموض.","فانتازيا","قوى خارقة","غموض"],
+["Preacher","series","ملائكة وشياطين وقوة غامضة وشخصيات ذات كاريزما وصدامات غير متوقعة.","شياطين","ملائكة","قوى خارقة"],
+["The Boys","series","أبطال خارقون بوجوه مظلمة وصراعات عنيفة وكاريزما وشخصيات خطيرة.","أبطال خارقون","دراما","أكشن"],
+["Gen V","series","طلاب بقدرات خارقة وأسرار وتجارب داخل جامعة غير عادية.","أبطال خارقون","غموض","أكشن"],
+["Constantine","series","صائد شياطين يدخل في عالم السحر والكيانات الجهنمية.","شياطين","سحر","خارق للطبيعة"],
+["Penny Dreadful","series","رعب قوطي وشخصيات أسطورية ومخلوقات خارقة وأجواء ثقيلة.","رعب","شياطين","فانتازيا"],
+["Misfits","series","مجموعة شباب يكتسبون قدرات غير متوقعة بعد حادث غريب.","قوى خارقة","دراما","غموض"],
+["The Magicians","series","سحر وعوالم موازية وقوى خطيرة وأسرار تتكشف تدريجياً.","سحر","عوالم موازية","فانتازيا"],
+["Silo","series","مجتمع يعيش تحت الأرض وتحيط به أسرار عن العالم الخارجي.","غموض","خيال علمي","تشويق"],
+["See","series","عالم مستقبلي فقد فيه البشر حاسة البصر، وصراع على مصير البشرية.","خيال علمي","أكشن","مغامرة"],
+["Foundation","series","ملحمة خيال علمي عن إمبراطورية ومصير حضارات عبر الزمن.","خيال علمي","ملحمي","سياسة"],
+["Dark","series","اختفاءات وأسرار عائلية وسفر عبر الزمن في حبكة معقدة.","غموض","خيال علمي","سفر عبر الزمن"],
+["Travelers","series","مسافرون من المستقبل يحاولون تغيير مصير البشرية عبر أجساد أشخاص من الحاضر.","خيال علمي","سفر عبر الزمن","تشويق"],
+["12 Monkeys","series","رحلة عبر الزمن لمنع وباء يهدد البشرية.","خيال علمي","سفر عبر الزمن","غموض"],
+["The Strain","series","تهديد مرعب يحول البشر ويطلق وباءً خارقاً للطبيعة.","رعب","مصاصو دماء","تشويق"],
+["The Nevers","series","نساء يكتسبن قدرات غريبة في لندن الفيكتورية ويواجهن قوى خفية.","قوى خارقة","فانتازيا","غموض"],
+["Carnival Row","series","كائنات أسطورية ولاجئون وصراع بين البشر والمخلوقات في عالم خيالي.","فانتازيا","كائنات أسطورية","غموض"],
+["Locke & Key","series","مفاتيح سحرية تفتح أبواباً وقدرات وأسراراً خطيرة.","سحر","غموض","فانتازيا"],
+["The Umbrella Academy","series","إخوة بقدرات استثنائية وعائلة مضطربة ونهايات عالمية متكررة.","أبطال خارقون","خيال علمي","دراما"],
+["Vikings","series","صراعات تاريخية وغزوات وممالك وشخصيات قوية.","تاريخي","حروب","دراما"]
+].map((x,i)=>({id:"rec"+i,name:x[0],kind:x[1],desc:x[2],tags:x.slice(3),status:"recommendation"}));
+const starter=[
+["The Flash","series","watched"],["Arrow","series","watched"],["Lucifer","series","watched"],["Teen Wolf","series","watched"],
+["Gotham","series","watched"],["Smallville","series","watched"],["Titans","series","watched"],["Legends of Tomorrow","series","watched"],
+["Daredevil","series","watched"],["The Punisher","series","watched"],["Moon Knight","series","watched"],["The Umbrella Academy","series","watched"],
+["Shadow and Bone","series","watched"],["The Witcher","series","watched"],["Game of Thrones","series","watched"],["The 100","series","watched"],
+["Merlin","series","watched"],["Warrior Nun","series","watched"],["Supergirl","series","watched"],["Stargirl","series","watched"],
+["Agents of S.H.I.E.L.D.","series","watched"],["Legion","series","watched"],["Gotham Knights","series","watched"],["Black Lightning","series","watched"],
+["Dark","series","watched"],["The Last Kingdom","series","watching"]
+].map((x,i)=>({id:"starter"+i,name:x[0],kind:x[1],status:x[2],season:0,episode:0,totalSeasons:0,totalEpisodes:0,rating:"",notes:x[0]==="The Last Kingdom"?"بدأته وما كملتهش؛ ما شدّكش في البداية.":""}));
+let items=JSON.parse(localStorage.getItem("screenvault_items")||"null");
+if(!items){items=starter;localStorage.setItem("screenvault_items",JSON.stringify(items))}
+let activeTab="discover";
+function save(){localStorage.setItem("screenvault_items",JSON.stringify(items));renderStats();if(activeTab!=="discover")renderLibrary()}
+function toast(s){let t=document.getElementById("toast");t.textContent=s;t.style.display="block";setTimeout(()=>t.style.display="none",2300)}
+function renderStats(){document.getElementById("countWatching").textContent=items.filter(x=>x.status==="watching").length;document.getElementById("countWatched").textContent=items.filter(x=>x.status==="watched").length;document.getElementById("countPlan").textContent=items.filter(x=>x.status==="plan").length;document.getElementById("countAll").textContent=items.length}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function card(x,reco=false){let pct=x.status==="watched"?100:(x.totalEpisodes&&x.episode?Math.min(100,Math.round(x.episode/x.totalEpisodes*100)):0);return `<article class="card"><div class="cardtop"><span class="type">${x.kind==="movie"?"فيلم":"مسلسل"}</span>${reco?'<span class="meta">اقتراح لك</span>':`<span class="meta">${x.status==="watching"?"أتابعه الآن":x.status==="watched"?"شاهدته":"لاحقاً"}</span>`}</div><h3>${esc(x.name)}</h3><div class="desc">${esc(x.desc||x.notes||"أضف ملاحظاتك عن هذا العمل.")}</div><div class="tags">${(x.tags||[]).map(t=>`<span class="tag">${esc(t)}</span>`).join("")}</div>${!reco?`<div class="meta">الموسم ${x.season||0} · الحلقة ${x.episode||0}${x.rating!==""&&x.rating!=null?" · تقييمك "+x.rating+"/10":""}</div><div class="progress"><i style="width:${pct}%"></i></div>`:""}<div class="actions">${reco?`<button class="primary" onclick="addRecommendation('${x.id}')">＋ أضفه لقائمتي</button><button onclick="addRecommendation('${x.id}','watching')">بدأت مشاهدته</button>`:`<button onclick="editItem('${x.id}')">تحديث التقدم</button><button onclick="moveStatus('${x.id}')">تغيير الحالة</button><button class="danger" onclick="removeItem('${x.id}')">حذف</button>`}</div></article>`}
+function renderRecommendations(){document.getElementById("recommendations").innerHTML=seed.map(x=>card(x,true)).join("")}
+function setTab(t){activeTab=t;document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("active",b.dataset.tab===t));document.getElementById("discover").hidden=t!=="discover";document.getElementById("library").hidden=t==="discover";if(t!=="discover"){document.getElementById("libraryTitle").textContent=({watching:"أتابعها الآن",watched:"شاهدتها",plan:"قائمتي للمستقبل",all:"كل مكتبتي"})[t];renderLibrary()}}
+function renderLibrary(){let q=(document.getElementById("search").value||"").toLowerCase(),type=document.getElementById("filterType").value,sort=document.getElementById("sort").value;let arr=items.filter(x=>(activeTab==="all"||x.status===activeTab)&&(!q||x.name.toLowerCase().includes(q))&&(type==="all"||x.kind===type));if(sort==="az")arr.sort((a,b)=>a.name.localeCompare(b.name));if(sort==="progress")arr.sort((a,b)=>(b.episode||0)-(a.episode||0));if(sort==="recent")arr.reverse();document.getElementById("libraryGrid").innerHTML=arr.length?arr.map(x=>card(x)).join(""):'<div class="empty" style="grid-column:1/-1">ما فيش أعمال هنا حالياً. أضف مسلسل أو فيلم من زر «أضف عمل».</div>'}
+function openAdd(){document.getElementById("itemForm").reset();document.getElementById("editId").value="";document.getElementById("modalTitle").textContent="إضافة عمل جديد";document.getElementById("modal").classList.add("show")}
+function closeModal(){document.getElementById("modal").classList.remove("show")}
+document.getElementById("itemForm").addEventListener("submit",e=>{e.preventDefault();let id=document.getElementById("editId").value;let x={id:id||"u"+Date.now(),name:document.getElementById("name").value.trim(),kind:document.getElementById("kind").value,status:document.getElementById("status").value,rating:document.getElementById("rating").value,season:+document.getElementById("season").value||0,episode:+document.getElementById("episode").value||0,totalSeasons:+document.getElementById("totalSeasons").value||0,totalEpisodes:+document.getElementById("totalEpisodes").value||0,notes:document.getElementById("notes").value,tags:[]};if(!x.name)return;if(id){items=items.map(a=>a.id===id?x:a)}else items.push(x);save();closeModal();toast("تم حفظ العمل في مكتبتك");});
+function editItem(id){let x=items.find(a=>a.id===id);if(!x)return;openAdd();document.getElementById("modalTitle").textContent="تحديث العمل والتقدم";document.getElementById("editId").value=x.id;for(let k of ["name","kind","status","rating","season","episode","totalSeasons","totalEpisodes","notes"])document.getElementById(k).value=x[k]??""}
+function moveStatus(id){let x=items.find(a=>a.id===id);if(!x)return;x.status=x.status==="plan"?"watching":x.status==="watching"?"watched":"plan";save();toast("تم تغيير حالة المشاهدة")}
+function removeItem(id){if(confirm("تحب تحذف العمل من مكتبتك؟")){items=items.filter(x=>x.id!==id);save();toast("تم الحذف")}}
+function addRecommendation(id,status="plan"){let r=seed.find(x=>x.id===id);if(!r)return;if(items.some(x=>x.name.toLowerCase()===r.name.toLowerCase())){toast("العمل موجود بالفعل في مكتبتك");return}items.push({...r,id:"u"+Date.now(),status,season:0,episode:0,rating:"",notes:""});save();toast("انضاف إلى قائمتك")}
+function exportBackup(){let blob=new Blob([JSON.stringify(items,null,2)],{type:"application/json"});let url=URL.createObjectURL(blob);let a=document.createElement("a");a.href=url;a.download="screenvault-backup.json";a.click();URL.revokeObjectURL(url);toast("تم تجهيز النسخة الاحتياطية")}
+function importBackup(e){let file=e.target.files[0];if(!file)return;let reader=new FileReader();reader.onload=()=>{try{let data=JSON.parse(reader.result);if(!Array.isArray(data))throw new Error("invalid");items=data;save();toast("تم استيراد مكتبتك بنجاح")}catch(err){alert("ملف النسخة الاحتياطية غير صالح")}};reader.readAsText(file);e.target.value=""}
+document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>setTab(b.dataset.tab)));
+renderRecommendations();renderStats();
+</script>
+</body></html>
