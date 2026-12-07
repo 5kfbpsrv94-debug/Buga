@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/tmdb.js": {
+      "maxDuration": 15
+    }
+  }
+}
