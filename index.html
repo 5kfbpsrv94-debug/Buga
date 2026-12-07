@@ -36,7 +36,7 @@ footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
 <div class="toast" id="toast"></div>
 <script>
 /* Fill these after creating Supabase and TMDB credentials. Never put a Supabase service-role key here. */
-const CONFIG={SUPABASE_URL:"YOUR_SUPABASE_PROJECT_URL",SUPABASE_ANON_KEY:"YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY"};
+const CONFIG={SUPABASE_URL:"https://qzwzclessvknmkqqqmnw.supabase.co",SUPABASE_ANON_KEY:"sb_publishable_Nqye9v23YN3BpXxQCVo8Yg_VaXzxZl_"};
 const hasConfig=()=>!CONFIG.SUPABASE_URL.startsWith("YOUR_")&&!CONFIG.SUPABASE_ANON_KEY.startsWith("YOUR_");
 let sb=null,user=null,library=[],events=[],currentDetail=null,currentSeason=1,activeView="discover";
 if(hasConfig()&&window.supabase)sb=window.supabase.createClient(CONFIG.SUPABASE_URL,CONFIG.SUPABASE_ANON_KEY);
